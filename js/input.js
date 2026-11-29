@@ -13,9 +13,11 @@ let hover = null;     // the lawn tile under the mouse, { r, c }, or null
 function tileAt(e) {
   const lawn = $('lawn');
   const box = lawn.getBoundingClientRect();
-  const c = Math.floor((e.clientX - box.left) / (box.width / COLS));
-  const r = Math.floor((e.clientY - box.top) / (box.height / ROWS));
-  return r >= 0 && r < ROWS && c >= 0 && c < COLS ? { r, c } : null;
+  // The lawn box is 9.9 tiles wide (a little room on the right for zombies
+  // walking in), so one tile is box.width / 9.9.
+  const c = Math.floor((e.clientX - box.left) / (box.width / 9.9));
+  const r = Math.floor((e.clientY - box.top) / (box.height / G.rows));
+  return r >= 0 && r < G.rows && c >= 0 && c < COLS ? { r, c } : null;
 }
 
 document.addEventListener('pointerdown', e => {

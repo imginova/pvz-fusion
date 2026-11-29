@@ -25,10 +25,12 @@ function show(name) {
 // ---- The level list --------------------------------------------------------------
 function buildLevels() {
   $('levelList').innerHTML = LEVELS.map((L, i) => {
+    // A heading where each area starts.
+    const head = i === 0 || LEVELS[i - 1].area !== L.area ? `<h3 class="area-head">${esc(AREAS[L.area].name)}</h3>` : '';
     const locked = i > progress.level;
     const beaten = !locked && i < (progress.beaten || 0);
     const news = L.newZ.map(id => ZOMBIES[id].name).join(', ');
-    return `<button class="level ${locked ? 'locked' : ''} ${beaten ? 'beaten' : ''}" data-level="${i}" ${locked ? 'disabled' : ''}>`
+    return head + `<button class="level ${locked ? 'locked' : ''} ${beaten ? 'beaten' : ''}" data-level="${i}" ${locked ? 'disabled' : ''}>`
       + `<span class="lv-num">${i + 1}</span><span class="lv-name">${locked ? '???' : esc(L.name)}</span>`
       + `<span class="lv-info">${locked ? 'Locked' : (news ? 'New: ' + esc(news) : 'A bit of everything')}`
       + `${!locked && L.reward ? ` &middot; Wins: ${esc(PLANTS[L.reward].name)}` : ''}${beaten ? ' &middot; <b>done</b>' : ''}</span></button>`;
@@ -55,7 +57,7 @@ const slotCount = () => Math.min(slotsFor(Math.max(pickLevel, progress.level)), 
 // ---- Picking seeds ----------------------------------------------------------------
 function buildSeeds() {
   const L = LEVELS[pickLevel];
-  $('seedsTitle').textContent = `${pickLevel + 1}. ${L.name}`;
+  $('seedsTitle').textContent = `${AREAS[L.area].name} ${pickLevel + 1}. ${L.name}`;
   $('seedsSlots').textContent = `Pick ${slotCount()} seeds (${picked.length} picked)`;
   $('seedsPicked').innerHTML = picked.map(id => seedCard(id, true)).join('') || '<span class="dim">None yet</span>';
   $('seedsOwned').innerHTML = ownedSeeds().map(id => seedCard(id, false, picked.includes(id))).join('');

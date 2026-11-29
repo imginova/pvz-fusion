@@ -11,7 +11,12 @@ A Plants vs. Zombies fan game where two plants can be **fused** into a new one. 
 
 Play it online at https://imginova.github.io/pvz-fusion/, or double-click `index.html` to play it in your browser. There's nothing to install.
 
-- **Adventure:** 23 levels. Each level adds new zombies, and beating a level for the first time gives you a new base plant. Level 23 is Dr. Zomboss's Zombot.
+- **Adventure:** 23 levels in 5 areas. Each level adds new zombies, and beating a level for the first time gives you a new base plant, always just before the zombies it's good against. Level 23 is Dr. Zomboss's Zombot.
+  - **Day** (levels 1-6): the front lawn.
+  - **Night** (7-11): no sun falls from the sky, so you start with extra.
+  - **Pool** (12-16): 6 lanes; the middle two are water, where plants need a **Lily Pad** under them.
+  - **Fog** (17-19): the pool at night, with fog hiding zombies on the right. A **Plantern** clears it.
+  - **Roof** (20-23): every plant needs a **Flower Pot** under it.
 - **Fusing:** plant a seed on top of a plant that's already there. If the two fuse, they turn into the fusion. If they don't, nothing is spent. You find fusions by trying, and each one you find goes into the **Almanac** with its card from this notebook.
 - **Ultra fusions:** pick up a fusion with the **Glove** and drop it on another fusion.
 - Your progress (levels, found fusions, met zombies) is saved in the browser.

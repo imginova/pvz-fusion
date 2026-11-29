@@ -306,3 +306,58 @@ Plants you can plant on their own. All of these already exist in official PvZ ga
 - **Toughness:** 300 · **Damage:** none
 - **Ability:** when the plant in front of it is hurt, heals it for 200 toughness, then waits 20 s
 - **Fuses into:** Heal-nut
+
+---
+
+## Area plants
+
+Official PvZ plants added with the Night, Pool, Fog and Roof areas (2026-11-29). Claude drew them and filled in their numbers. They don't fuse with anything yet.
+
+### Lily Pad *(stats guessed)*
+
+```
+     __.---.__
+   .'  o   o  '.
+  (  ~~~~~~~~~  )
+ ~~'-.._____..-'~~
+```
+
+- **Sun:** 25 · **Recharge:** Fast
+- **Toughness:** 300 · **Damage:** none
+- **Ability:** plant it on water, then plant any other plant on top of it. Zombies eat the plant on top first
+- **Fuses into:** nothing yet
+
+---
+
+### Plantern *(stats guessed)*
+
+```
+      .---.
+     / \|/ \
+    | --*-- |
+     \ /|\ /
+      '-.-'
+        |
+     \__|__/
+```
+
+- **Sun:** 25 · **Recharge:** Slow
+- **Toughness:** 300 · **Damage:** none
+- **Ability:** clears the fog within 2 tiles of it, so you can see the zombies there
+- **Fuses into:** nothing yet
+
+---
+
+### Flower Pot *(stats guessed)*
+
+```
+    ________
+   |  o  o  |
+    \  __  /
+     \____/
+```
+
+- **Sun:** 25 · **Recharge:** Fast
+- **Toughness:** 300 · **Damage:** none
+- **Ability:** plant it on the roof, then plant any other plant on top of it. Zombies eat the plant on top first
+- **Fuses into:** nothing yet
