@@ -1070,7 +1070,7 @@ const CARDS = {
                                              "Total sun: 275 either way",
                                              "Toughness: 6000 (guess) · Damage: 40 per pea, plus 40 to everything in the 3 x 3 square where it explodes (guess)",
                                              "Range: its whole lane",
-                                             "Ability: fires exploding peas every 2 s, and each explosion drops 10 sun (numbers are a guess). Has lots of health"
+                                             "Ability: fires exploding peas every 2 s, and each explosion drops 10 sun (numbers are a guess). Has lots of health, and is too tall for zombies to jump, vault, hop or float over (like Tall-nut)"
                                          ],
                                 "art":  [
                                             "                  (@)",
@@ -1197,7 +1197,7 @@ const CARDS = {
                                               "Toughness: 500 · Speed: Fast until it jumps, then Normal",
                                               "Ability: jumps over the first plant it reaches, then walks normally.",
                                               "Base plants that work: let it jump a cheap plant (a Potato Mine or Spikeweed) and fight it behind.",
-                                              "Fusions that shine: Tall-nut is too tall to jump; it stops and has to eat through."
+                                              "Fusions that shine: Tall-nut and Plant of all trades are too tall to jump; it stops and has to eat through."
                                           ],
                                  "art":  [
                                              "     .---.",
@@ -1657,7 +1657,7 @@ const CARDS = {
                                               "Toughness: 500 · Speed: Fast until it jumps, then Normal",
                                               "Ability: rides a dolphin down the water lanes and jumps over the first plant it reaches.",
                                               "Base plants that work: let it jump a cheap plant on a Lily Pad.",
-                                              "Fusions that shine: Tall-nut is too tall to jump."
+                                              "Fusions that shine: Tall-nut and Plant of all trades are too tall to jump."
                                           ],
                                  "art":  [
                                              "     .---.",
@@ -1720,7 +1720,7 @@ const CARDS = {
                                      "Toughness: 500 · Speed: Fast",
                                      "Ability: bounces over every plant it reaches on its pogo stick.",
                                      "Base plants that work: Magnet-shroom pulls the stick, and then it walks.",
-                                     "Fusions that shine: Tall-nut knocks it off its stick; Mag-nut wears the stick."
+                                     "Fusions that shine: Tall-nut and Plant of all trades knock it off its stick; Mag-nut wears the stick."
                                  ],
                         "art":  [
                                     "     .---.",
@@ -1767,7 +1767,7 @@ const CARDS = {
     "Gargantuar":  {
                        "text":  [
                                     "Toughness: 3000 · Speed: Slow",
-                                    "Ability: smashes the plant in front of it flat in one hit (a Tall-nut takes two). When it\u0027s down to half toughness it throws its Imp 3 tiles ahead.",
+                                    "Ability: smashes the plant in front of it flat in one hit (a Tall-nut or Plant of all trades takes two). When it\u0027s down to half toughness it throws its Imp 3 tiles ahead.",
                                     "Base plants that work: Potato Mines, Iceberg Lettuce to stop it, and lots of attackers.",
                                     "Fusions that shine: Tall-nut buys time; Ice + damage fusions slow it while they hit; Explode-o-nut blows up as it\u0027s smashed (the smash counts as eating it)."
                                 ],

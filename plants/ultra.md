@@ -62,7 +62,7 @@ The two fusions together have to contain all four of those plants. With the fusi
 - **Total sun:** 275 either way
 - **Toughness:** 6000 *(guess)* · **Damage:** 40 per pea, plus 40 to everything in the 3 x 3 square where it explodes *(guess)*
 - **Range:** its whole lane
-- **Ability:** fires exploding peas every 2 s, and each explosion drops 10 sun *(numbers are a guess)*. Has lots of health
+- **Ability:** fires exploding peas every 2 s, and each explosion drops 10 sun *(numbers are a guess)*. Has lots of health, and is too tall for zombies to jump, vault, hop or float over (like Tall-nut)
 
 ---
 

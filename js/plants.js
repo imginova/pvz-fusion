@@ -519,7 +519,7 @@ const PLANTS = {
   },
   // Plant of all trades has TWO recipes (see RECIPES below).
   allTrades: {
-    name: 'Plant of all trades', from: ['solarpea', 'explodeonut'], extra: 50, hp: 6000, color: '#c8b450', wall: true,
+    name: 'Plant of all trades', from: ['solarpea', 'explodeonut'], extra: 50, hp: 6000, color: '#c8b450', wall: true, tall: true,
     acts: [{ kind: 'shoot', dmg: 40, every: 2, boom: 40, boomSun: 10 }],
     mini: m`
  ^^^ (@)
