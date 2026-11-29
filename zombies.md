@@ -595,6 +595,191 @@ Deep cuts from China-only and archived PvZ games. Their looks are drawn from sho
 
 ---
 
+## Area zombies
+
+Official PvZ zombies added with the Night, Pool, Fog and Roof areas (2026-11-29). Their numbers are guesses based on PvZ.
+
+### Newspaper Zombie (PvZ)
+
+```
+     .---.
+    ( o  x)
+ [##]\_mm/
+ [##]/|  |\
+ [##] |__|
+      /  \
+     _|  |_
+```
+
+- **Toughness:** 350 (the newspaper is 150 of it) · **Speed:** Normal, then Fast
+- **Ability:** reads its newspaper as it walks. Once the paper is shot away it gets angry and fast.
+- **Base plants that work:** anything that attacks; a Wall-nut slows it down after it gets angry.
+- **Fusions that shine:** big hitters (Repeater, Fire pea) finish it quickly once it's angry.
+
+---
+
+### Ducky Tube Zombie (PvZ)
+
+```
+     .---.
+    ( o  x)
+     \_mm/
+   --/|  |\
+  .~~~~~~~~.
+ (  @@@@@@  )
+~~'~~~~~~~~'~~
+```
+
+- **Toughness:** 200 · **Speed:** Normal
+- **Ability:** swims down the water lanes in a rubber duck tube.
+- **Base plants that work:** anything that attacks, on a Lily Pad.
+
+---
+
+### Snorkel Zombie (PvZ)
+
+```
+          o
+          |
+    ~~~~~~|~~~~
+     .---.|
+    ( o  x)
+~~~~~~~~~~~~~~~~
+```
+
+- **Toughness:** 300 · **Speed:** Normal
+- **Ability:** swims under the water, where plants can't hit it. It only comes up to eat.
+- **Base plants that work:** Bonk Choy and Potato Mine on a Lily Pad, and anything that hits it while it's eating.
+- **Fusions that shine:** Melee fusions (Beat choy, Buz choy) hit it as soon as it surfaces.
+
+---
+
+### Dolphin Rider Zombie (PvZ)
+
+```
+     .---.
+    ( o  x)
+     \_mm/
+   --/|  |\_
+  <=========>
+ ~~~\_/~~~~~~~~
+```
+
+- **Toughness:** 500 · **Speed:** Fast until it jumps, then Normal
+- **Ability:** rides a dolphin down the water lanes and jumps over the first plant it reaches.
+- **Base plants that work:** let it jump a cheap plant on a Lily Pad.
+- **Fusions that shine:** Tall-nut is too tall to jump.
+
+---
+
+### Zomboni (PvZ)
+
+```
+      .---.______
+     ( o  x)     |
+      \_mm/      |
+   [===========] |
+   [===========]-'
+   (O)       (O)
+```
+
+- **Toughness:** 1350 · **Speed:** Slow
+- **Ability:** a vehicle: flattens every plant it reaches, and leaves a trail of ice that nothing can be planted on. Bobsled Teams ride on the ice.
+- **Base plants that work:** **Spikeweed** pops its tires and wrecks it.
+- **Fusions that shine:** Iceweed pops it too; big hitters stop it before it reaches your plants.
+
+---
+
+### Bobsled Team (PvZ)
+
+```
+   .-.  .-.  .-.  .-.
+  (x o)(x o)(x o)(x o)
+  _|_|__|_|__|_|__|_|_
+  \__________________/=
+```
+
+- **Toughness:** 600 for the sled, then 4 zombies of 200 · **Speed:** Fast
+- **Ability:** races along a Zomboni's ice. When the ice ends, the four riders jump off and walk.
+- **Base plants that work:** Spikeweed pops the sled; area damage (Snapdragon) hits all four riders.
+- **Fusions that shine:** area hitters (Wal and chain, Pepper pult) and chain lightning.
+
+---
+
+### Jack-in-the-Box Zombie (PvZ)
+
+```
+     .---.   ___
+    ( o  x) | ? |
+     \_mm/  |___|
+   --/|  |\--'
+      |__|
+      /  \
+     _|  |_
+```
+
+- **Toughness:** 500 · **Speed:** Normal
+- **Ability:** winds its box as it walks. Some time after it reaches the lawn, the box pops and flattens every plant in the 3 x 3 square around it.
+- **Base plants that work:** Magnet-shroom pulls the box away; anything that kills it fast.
+- **Fusions that shine:** Mag-nut and Electro magnet-shroom (the box is metal).
+
+---
+
+### Pogo Zombie (PvZ)
+
+```
+     .---.
+    ( o  x)
+     \_mm/
+   --/|  |\
+      |__|
+       ||
+      (\/)
+```
+
+- **Toughness:** 500 · **Speed:** Fast
+- **Ability:** bounces over every plant it reaches on its pogo stick.
+- **Base plants that work:** Magnet-shroom pulls the stick, and then it walks.
+- **Fusions that shine:** Tall-nut knocks it off its stick; Mag-nut wears the stick.
+
+---
+
+### Bungee Zombie (PvZ)
+
+```
+        |
+        |
+      .---.
+     ( o  x)
+   \/ \_mm/ \/
+      |##|
+```
+
+- **Toughness:** 450 · **Speed:** doesn't walk
+- **Ability:** drops from the sky onto one of your plants, waits 3 s, then flies off with it.
+- **Base plants that work:** anything that hits it in those 3 s.
+- **Fusions that shine:** Lobbed and Shock fusions, which reach it from anywhere in the lane.
+
+---
+
+### Catapult Zombie (PvZ)
+
+```
+              @
+      .---.  /
+     ( o  x)/
+   .-\_mm/-'__
+   |=========|
+   (O)     (O)
+```
+
+- **Toughness:** 650 · **Speed:** Slow
+- **Ability:** a vehicle: parks near the edge of the roof and lobs 20 basketballs (75 each) at the plant furthest back in its lane, then drives on, flattening plants.
+- **Base plants that work:** Spikeweed pops it; lobbers and Lightning Reed reach it where it parks.
+- **Fusions that shine:** Bulk lobber and Pepper pult hit it hard from far away.
+
+---
+
 ## Big zombies
 
 ### Gargantuar (PvZ)

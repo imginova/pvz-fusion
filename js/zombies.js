@@ -15,6 +15,8 @@
      kind     its special ability; game.js has the rules for each kind
      flying   floats over plants (only some plants can hit it)
      bird     a small flier that lands on the first plant and pecks it
+     swims    'only' = it only goes in water lanes (Pool and Fog)
+     vehicle  flattens any plant it reaches; Spikeweed pops its tires
      cost     how many "points" it uses up in a wave (harder = more)
      mini     its small lawn picture (facing left, toward your house)
      color    its main color; hat colors the top line (cones, buckets)
@@ -330,6 +332,99 @@ const ZOMBIES = {
  ( @@ )
  (xo)--'
  ~~~~~~~`,
+  },
+
+  // ======================= Area zombies ===================================
+  // Official PvZ zombies added with the Night, Pool, Fog and Roof areas.
+  // Their numbers are guesses based on PvZ.
+  newspaper: {
+    name: 'Newspaper Zombie', hp: 200, armor: { hp: 150, name: 'newspaper' }, speed: 'normal', kind: 'newspaper',
+    cost: 2, color: SKIN,
+    mini: m`
+  .-.
+ (x o)
+ [##]|
+  / \ `,
+  },
+  ducky: {
+    name: 'Ducky Tube Zombie', hp: 200, speed: 'normal', swims: 'only', cost: 1, color: SKIN, foot: '#ffd040',
+    mini: m`
+
+  .-.
+ (x o)
+ (@@@)`,
+  },
+  snorkel: {
+    name: 'Snorkel Zombie', hp: 300, speed: 'normal', kind: 'snorkel', swims: 'only', cost: 3, color: '#90c8b0',
+    mini: m`
+
+  .-.o
+ (x o)|
+ ~~~~~~`,
+  },
+  dolphin: {
+    name: 'Dolphin Rider Zombie', hp: 500, speed: 'fast', kind: 'vault', swims: 'only', cost: 4, color: SKIN, foot: '#7fb0ff',
+    mini: m`
+  .-.
+ (x o)
+ /#|_
+ <====>`,
+  },
+  zomboni: {
+    name: 'Zomboni', hp: 1350, speed: 'slow', kind: 'zomboni', vehicle: true, cost: 6, color: '#b8d8f0',
+    mini: m`
+  .-.___
+ (x o)  |
+ [=====]|
+ (O)  (O)`,
+  },
+  bobsled: {
+    name: 'Bobsled Team', hp: 600, speed: 'fast', kind: 'bobsled', vehicle: true, cost: 4, color: '#c8d8ff',
+    mini: m`
+
+ .-..-..-.
+ (x)(x)(x)
+ \_______/=`,
+  },
+  bobsledder: {
+    name: 'Bobsled Zombie', hp: 200, speed: 'normal', cost: 1, color: SKIN, hidden: true,
+    mini: m`
+  .=.
+ (x o)
+ -/#|
+  / \ `,
+  },
+  jackbox: {
+    name: 'Jack-in-the-Box Zombie', hp: 500, speed: 'normal', kind: 'jack', cost: 4, color: '#e0b0ff',
+    mini: m`
+  .-. _
+ (x o)[?]
+ -/#|-'
+  / \ `,
+  },
+  pogo: {
+    name: 'Pogo Zombie', hp: 500, speed: 'fast', kind: 'pogo', cost: 4, color: SKIN,
+    mini: m`
+  .-.
+ (x o)
+ -/#|
+   |)`,
+  },
+  bungee: {
+    name: 'Bungee Zombie', hp: 450, speed: 'normal', kind: 'bungee', cost: 3, color: '#c8e0a0',
+    mini: m`
+   |
+  .-.
+ (x o)
+ \/#\/`,
+  },
+  catapult: {
+    name: 'Catapult Zombie', hp: 650, speed: 'slow', kind: 'catapult', vehicle: true, cost: 5, color: '#d8b080',
+    mini: m`
+     @
+  .-./
+ (xo)=\__
+ (O)--(O)`,
   },
 
   // ======================= Boss ==========================================

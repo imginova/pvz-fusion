@@ -93,6 +93,7 @@ button.picked { border-color: var(--pick); color: var(--pick); }
 .level .lv-num { grid-row: span 2; font-size: 30px; color: var(--pick); }
 .level .lv-info { font-family: var(--mono); font-size: 11px; color: var(--dim); }
 .level.beaten { border-color: #3d6a3a; }
+.area-head { grid-column: 1 / -1; margin: 10px 0 0; }
 .level.beaten .lv-num { color: var(--good); }
 
 /* ===== Seed picking ===== */
@@ -113,8 +114,8 @@ button.picked { border-color: var(--pick); color: var(--pick); }
 .sun-icon { color: var(--sun); font-size: 10px; line-height: 1; white-space: pre; }
 #sunCount { font-family: var(--display); font-size: 34px; color: var(--sun); min-width: 2.5ch; text-align: right; }
 .seedbar { display: flex; gap: 4px; flex-wrap: wrap; }
-.seed, .tool { position: relative; overflow: hidden; padding: 2px 4px; width: 82px; font-family: var(--mono); font-size: 10px; line-height: 1.1; }
-.tool { width: 66px; white-space: pre; color: #c8c8c8; }
+.seed, .tool { position: relative; overflow: hidden; padding: 2px 4px; width: 74px; font-family: var(--mono); font-size: 10px; line-height: 1.1; }
+.tool { width: 62px; white-space: pre; color: #c8c8c8; }
 .seed-art { font-size: 10px; line-height: 1.1; min-height: 4.4em; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
 .seed-cost { display: block; color: var(--sun); font-size: 12px; }
 .seed-key { position: absolute; top: 1px; left: 3px; color: var(--dim); }
@@ -137,10 +138,23 @@ button.picked { border-color: var(--pick); color: var(--pick); }
 .tile { position: absolute; width: var(--tw); height: var(--th); background: var(--grass1); }
 .tile.alt { background: var(--grass2); }
 .tile.hover { outline: 2px solid var(--pick); outline-offset: -2px; z-index: 1; }
+/* Areas: night grass, water lanes, roof tiles, Zomboni ice and fog. */
+.lawn.night .tile { background: #0a170c; }
+.lawn.night .tile.alt { background: #0d1d10; }
+.tile.water, .lawn.night .tile.water { background: #0f2a3f; }
+.tile.water.alt, .lawn.night .tile.water.alt { background: #12324a; }
+.lawn.roof .tile { background: #3a2018; }
+.lawn.roof .tile.alt { background: #45261c; }
+.tile.ice, .lawn.night .tile.ice, .lawn.roof .tile.ice { background: #5a7a8a; }
+.fog { position: absolute; width: var(--tw); height: var(--th); background: rgba(150, 165, 175, 0.82); z-index: 4; pointer-events: none; transition: opacity 0.4s; }
+.fog.lit { opacity: 0; }
+.zombie.hidden-fog { visibility: hidden; }
 
 .ent { position: absolute; pointer-events: none; white-space: pre; line-height: 1.2; }
 .plant { z-index: 2; height: var(--th); width: var(--tw); display: flex; flex-direction: column; justify-content: flex-end; padding: 0 0 2px 2px; }
 .plant.held { outline: 2px dashed var(--pick); outline-offset: -2px; }
+.plant.under { z-index: 1; }                        /* Lily Pad / Flower Pot */
+.plant.raised { padding-bottom: calc(2px + 1.2em); } /* a plant standing on one */
 .plant.slimed { background: rgba(160, 120, 200, 0.18); }
 .hpbar { display: block; height: 2px; background: var(--good); margin-top: 1px; }
 .zombie { z-index: 3; height: var(--th); display: flex; flex-direction: column; justify-content: flex-end; }

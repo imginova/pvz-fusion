@@ -171,6 +171,34 @@ const PLANTS = {
  [___]`,
   },
 
+  // ---- Area plants (official PvZ plants added with the areas). They
+  // don't fuse: the notebook has no recipes for them. Lily Pad and
+  // Flower Pot are "supports": they sit UNDER another plant (`support`
+  // says where they go), so their lawn picture is one line tall.
+  lilypad: {
+    name: 'Lily Pad', cost: 25, rc: 'fast', hp: 300, color: '#5fcf6f', support: 'water',
+    acts: [],
+    tip: 'Plant it on water, then plant on top of it.',
+    mini: m`
+ ~(__)~`,
+  },
+  plantern: {
+    name: 'Plantern', cost: 25, rc: 'slow', hp: 300, color: '#ffe680',
+    acts: [{ kind: 'light', range: 2 }],
+    tip: 'Clears the fog around it.',
+    mini: m`
+  .-.
+ ( * )
+  '|'`,
+  },
+  flowerpot: {
+    name: 'Flower Pot', cost: 25, rc: 'fast', hp: 300, color: '#d8865a', support: 'roof',
+    acts: [],
+    tip: 'Plant it on the roof, then plant on top of it.',
+    mini: m`
+ \____/`,
+  },
+
   // ======================= Pea fusions ====================================
   repeater: {
     name: 'Repeater', from: ['peashooter', 'peashooter'], hp: 300, color: '#5fcf3f',

@@ -42,9 +42,22 @@ const at = (el, x, y) => {
   el.style.top = `calc(var(--th) * ${y.toFixed(3)})`;
 };
 
-// A small drawing in one color, safe for HTML. `hat` colors the first line.
-function drawMini(lines, color, hat) {
-  return lines.map((line, i) => `<span style="color:${i === 0 && hat ? hat : color}">${esc(line)}</span>`).join('\n');
+// A small drawing in one color, safe for HTML. `hat` colors the first
+// line and `foot` the last (a Ducky Tube, a dolphin).
+function drawMini(lines, color, hat, foot) {
+  return lines.map((line, i) => {
+    const c = i === 0 && hat ? hat : i === lines.length - 1 && foot ? foot : color;
+    return `<span style="color:${c}">${esc(line)}</span>`;
+  }).join('\n');
+}
+
+// Fog: the right-hand columns are fogged, except near a Plantern.
+// Returns a function telling whether tile (r, c) is hidden.
+function fogCheck() {
+  const fog = G.area.fog || 0;
+  if (!fog) return () => false;
+  const lights = allPlants().filter(p => p.def.acts.some(a => a.kind === 'light'));
+  return (r, c) => c >= COLS - fog && !lights.some(p => Math.abs(p.r - r) + Math.abs(p.c - c) <= p.def.acts.find(a => a.kind === 'light').range);
 }
 
 // ---- Building the screen at the start of a level ----------------------------
@@ -53,13 +66,25 @@ function buildLawn() {
   els.clear();
   const lawn = $('lawn');
   lawn.innerHTML = '';
-  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+  // The area's look: night darkens the grass, water lanes are blue, the
+  // roof is tiles. The lawn is as tall as the area has lanes.
+  lawn.className = 'lawn' + (G.area.night ? ' night' : '') + (G.area.roof ? ' roof' : '');
+  lawn.style.height = `calc(var(--th) * ${G.rows})`;
+  for (let r = 0; r < G.rows; r++) for (let c = 0; c < COLS; c++) {
     const t = document.createElement('div');
-    t.className = 'tile' + ((r + c) % 2 ? ' alt' : '');
+    t.className = 'tile' + ((r + c) % 2 ? ' alt' : '') + (isWater(r) ? ' water' : '');
     t.style.left = `calc(var(--tw) * ${c})`;
     t.style.top = `calc(var(--th) * ${r})`;
     t.id = `tile${r}_${c}`;
     lawn.appendChild(t);
+    if (G.area.fog && c >= COLS - G.area.fog) {
+      const f = document.createElement('div');
+      f.className = 'fog';
+      f.id = `fog${r}_${c}`;
+      f.style.left = t.style.left;
+      f.style.top = t.style.top;
+      lawn.appendChild(f);
+    }
   }
   // The seed packets.
   $('seedBar').innerHTML = G.seeds.map((s, i) => {
@@ -68,7 +93,7 @@ function buildLawn() {
       + `<pre class="seed-art">${drawMini(p.mini, p.color)}</pre>`
       + `<span class="seed-cost">${p.cost}</span><span class="seed-key">${i + 1}</span><span class="seed-cd"></span></button>`;
   }).join('');
-  $('levelName').textContent = `${G.li + 1}. ${G.L.name}`;
+  $('levelName').textContent = `${G.area.name} ${G.li + 1}. ${G.L.name}`;
   $('bossBar').hidden = !G.L.boss;
 }
 
@@ -77,7 +102,9 @@ const SHIELD_W = { door: 1, ladder: 1, guardian: 3 };   // how many columns its 
 function zombieLines(z) {
   const d = z.def;
   if (z.under) return ['', '', '', ' ~~^~~'];
+  if (d.kind === 'snorkel' && !z.eating) return ['', '', '   o', ' ~~|~~'];   // just the snorkel showing
   if (d.kind === 'balloon' && !z.flying) return ZOMBIES.basic.mini;
+  if (d.kind === 'pogo' && !z.pogo) return ZOMBIES.basic.mini;
   if (d.kind === 'snail' && z.st.rolling > 0) return ['', '  .--.', ' ( @@ )', " '----'"];
   let lines = d.mini.slice();
   if (d.armor && !z.armor) lines[0] = '  .-.';
@@ -122,17 +149,29 @@ function renderGame() {
   // Mowers.
   setHtml($('house'), G.mowers.map(m => `<div class="mower">${m ? '[M]' : '   '}</div>`).join(''));
 
-  // Tiles: highlight the one under the mouse.
-  document.querySelectorAll('.tile.hover').forEach(t => t.classList.remove('hover'));
-  if (hover && G.selected != null) {
-    const t = $(`tile${hover.r}_${hover.c}`);
-    if (t) t.classList.add('hover');
+  // Tiles: highlight the one under the mouse, show Zomboni ice and fog.
+  const fogged = fogCheck();
+  for (let r = 0; r < G.rows; r++) for (let c = 0; c < COLS; c++) {
+    const t = $(`tile${r}_${c}`);
+    t.classList.toggle('hover', !!hover && G.selected != null && hover.r === r && hover.c === c);
+    t.classList.toggle('ice', !!G.ice[r][c]);
+    const f = $(`fog${r}_${c}`);
+    if (f) f.classList.toggle('lit', !fogged(r, c));
+  }
+
+  // Lily Pads and Flower Pots, under the plants.
+  for (const row of G.under) for (const p of row) {
+    if (!p) continue;
+    const el = elFor(p.uid, 'ent plant under', seen);
+    at(el, p.c, p.r);
+    setHtml(el, drawMini(p.def.mini, p.flash > 0 ? '#ffffff' : p.def.color));
   }
 
   // Plants.
   for (const p of allPlants()) {
     const el = elFor(p.uid, 'ent plant', seen);
     at(el, p.c, p.r);
+    el.classList.toggle('raised', !!G.under[p.r][p.c]);     // standing on a pad or pot
     let lines = p.def.mini.slice();
     if (p.def.acts.some(a => a.kind === 'mine')) lines[0] = p.armed ? '   *' : '   .';
     if (p.laddered) lines = lines.map((l, i) => (i ? 'H' : 'H') + l.slice(1));
@@ -152,8 +191,9 @@ function renderGame() {
     if (z.def.kind === 'boss') { renderBoss(z, seen); continue; }
     const el = elFor(z.uid, 'ent zombie', seen);
     at(el, z.x - 0.45, z.r);
-    setHtml(el, drawMini(zombieLines(z), zombieColor(z), z.flash > 0 ? null : (z.armor || z.def.kind === 'balloon' && z.flying || z.def.kind === 'buzzbox' ? z.def.hat : null)));
+    setHtml(el, drawMini(zombieLines(z), zombieColor(z), z.flash > 0 ? null : (z.armor || z.def.kind === 'balloon' && z.flying || z.def.kind === 'buzzbox' ? z.def.hat : null), z.def.foot));
     el.classList.toggle('stealth', z.def.kind === 'stealth' && !z.eating);
+    el.classList.toggle('hidden-fog', fogged(z.r, Math.floor(z.x)));
     el.classList.toggle('spin', !!z.st.spin);
     el.classList.toggle('flying', z.flying);
   }
@@ -165,6 +205,7 @@ function renderGame() {
     if (s.kind === 'spike') look = '>>';
     if (s.kind === 'boomer') look = s.look;
     if (s.kind === 'lob') { look = s.look; y = s.r + 0.3 - (s.h || 0) * 0.9; }
+    if (s.kind === 'basketball') { look = '@'; color = '#ff9a3c'; y = s.r + 0.3 - (s.h || 0) * 0.9; }
     if (s.kind === 'fireball') { look = '**'; color = '#ff7a3c'; }
     if (s.kind === 'ball') { look = s.ball === 'fire' ? '(@@)' : '(**)'; color = s.ball === 'fire' ? '#ff6a3c' : '#9fe0ff'; y = s.r + 0.2; }
     if (s.kind === 'mower') { look = '[M]>'; color = '#e0e0e0'; y = s.r + 0.25; }
@@ -231,6 +272,7 @@ function fxLook(f) {
     case 'qi': return ['<<<', '#a0e0c0', -0.3, 1.0];
     case 'magic': return ['* poof *', '#c0a0ff', -0.7, 0.3];
     case 'stomp': return ['S T O M P', '#ff6a5a', -2, 0];
+    case 'angry': return ['GRR!', '#ff6a5a', -0.3, -0.2];
     default: return ['*', '#ffffff', 0, 1];
   }
 }
