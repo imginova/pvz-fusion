@@ -147,7 +147,7 @@ Flying zombies can only be hit by **Lobbed** and **Shock** plants, Bloomerang an
 - **Toughness:** 500 · **Speed:** Fast until it jumps, then Normal
 - **Ability:** jumps over the first plant it reaches, then walks normally.
 - **Base plants that work:** let it jump a cheap plant (a Potato Mine or Spikeweed) and fight it behind.
-- **Fusions that shine:** Tall-nut is too tall to jump; it stops and has to eat through.
+- **Fusions that shine:** Tall-nut and Plant of all trades are too tall to jump; it stops and has to eat through.
 
 ---
 
@@ -668,7 +668,7 @@ Official PvZ zombies added with the Night, Pool, Fog and Roof areas (2026-11-29)
 - **Toughness:** 500 · **Speed:** Fast until it jumps, then Normal
 - **Ability:** rides a dolphin down the water lanes and jumps over the first plant it reaches.
 - **Base plants that work:** let it jump a cheap plant on a Lily Pad.
-- **Fusions that shine:** Tall-nut is too tall to jump.
+- **Fusions that shine:** Tall-nut and Plant of all trades are too tall to jump.
 
 ---
 
@@ -740,7 +740,7 @@ Official PvZ zombies added with the Night, Pool, Fog and Roof areas (2026-11-29)
 - **Toughness:** 500 · **Speed:** Fast
 - **Ability:** bounces over every plant it reaches on its pogo stick.
 - **Base plants that work:** Magnet-shroom pulls the stick, and then it walks.
-- **Fusions that shine:** Tall-nut knocks it off its stick; Mag-nut wears the stick.
+- **Fusions that shine:** Tall-nut and Plant of all trades knock it off its stick; Mag-nut wears the stick.
 
 ---
 
@@ -798,7 +798,7 @@ Official PvZ zombies added with the Night, Pool, Fog and Roof areas (2026-11-29)
 ```
 
 - **Toughness:** 3000 · **Speed:** Slow
-- **Ability:** smashes the plant in front of it flat in one hit (a Tall-nut takes two). When it's down to half toughness it throws its Imp 3 tiles ahead.
+- **Ability:** smashes the plant in front of it flat in one hit (a Tall-nut or Plant of all trades takes two). When it's down to half toughness it throws its Imp 3 tiles ahead.
 - **Base plants that work:** Potato Mines, Iceberg Lettuce to stop it, and lots of attackers.
 - **Fusions that shine:** Tall-nut buys time; Ice + damage fusions slow it while they hit; Explode-o-nut blows up as it's smashed *(the smash counts as eating it)*.
 
