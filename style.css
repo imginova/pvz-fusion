@@ -44,6 +44,10 @@ body {
   color: var(--fg);
   font-family: var(--mono);
   font-size: 15px;
+  /* Text can't be selected (owner's request), so fast clicking on the
+     lawn doesn't highlight the ASCII art. */
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 #app { max-width: 1100px; margin: 0 auto; padding: 12px 16px 40px; }
